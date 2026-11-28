@@ -76,6 +76,8 @@
     html {
       font-size: 15px;
       scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      overscroll-behavior-y: none;
     }
 
     * {
@@ -526,14 +528,15 @@
 
     .reveal {
       opacity: 0;
-      transform: translate3d(0, 28px, 0);
-      transition: opacity 0.34s var(--ease-liquid), transform 0.34s var(--ease-liquid); will-change: opacity, transform;
+      transform: translate3d(0, 24px, 0) scale(0.992);
+      transition: opacity 0.55s var(--ease-liquid), transform 0.55s var(--ease-liquid);
+      will-change: opacity, transform;
       transition-delay: var(--reveal-delay, 0ms);
     }
 
     .reveal.is-visible {
       opacity: 1;
-      transform: translate3d(0, 0, 0);
+      transform: translate3d(0, 0, 0) scale(1);
     }
 
     .content-section {
@@ -1948,8 +1951,106 @@
       flex-wrap: wrap;
     }
 
-    /* Public Starvel Intelligence — Refined Neural Studio Interface */
+    /* Pure Liquid Glass Engine — Adapted for Starvel Studios & stArvel Intelligence */
+    .lg-glass-lens {
+      --lg-w: auto;
+      --lg-h: auto;
+      --lg-r: 24px;
+      --lg-tr: 18%;
+      position: relative;
+      border-radius: var(--lg-r);
+      border: 1px double rgba(255, 255, 255, 0.14);
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.11) 0%,
+        rgba(18, 28, 46, 0.56) 52%,
+        rgba(8, 13, 24, 0.68) 100%
+      );
+      backdrop-filter: blur(18px) saturate(185%);
+      -webkit-backdrop-filter: blur(18px) saturate(185%);
+      box-shadow:
+        inset 2px -2px 1px -1px rgba(255, 255, 255, 0.65),
+        inset -2px 2px 1px -1px rgba(255, 255, 255, 0.65),
+        inset 6px -6px 2px -5px rgba(0, 229, 255, 0.22),
+        inset -6px 6px 2px -5px rgba(255, 85, 0, 0.22),
+        inset 0 0 3px rgba(0, 0, 0, 0.75),
+        0 14px 36px rgba(0, 0, 0, 0.52);
+      transition: transform 0.28s var(--ease-liquid), box-shadow 0.28s var(--ease-liquid), border-color 0.28s var(--ease-liquid);
+    }
+
+    .lg-glass-lens::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border-radius: inherit;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .lg-glass-lens::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      filter: blur(7px);
+      background: linear-gradient(
+        45deg,
+        rgba(255, 255, 255, 0.36) 0%,
+        transparent var(--lg-tr),
+        transparent calc(100% - var(--lg-tr)),
+        rgba(255, 255, 255, 0.36) 100%
+      );
+      z-index: 2;
+    }
+
+    .lg-circle-overlay {
+      position: absolute;
+      inset: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: inherit;
+      filter: blur(1px);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Apply Pure Liquid Glass across the entire Starvel website */
+    .navbar,
+    .hero p,
+    .section-header,
+    .video-card,
+    .imdb-app-window,
+    .yt-app-window,
+    .director-card,
+    .comments-window,
+    footer,
+    .admin-modal {
+      border-color: rgba(255, 255, 255, 0.22);
+      box-shadow:
+        inset 2px -2px 1px -1px rgba(255, 255, 255, 0.55),
+        inset -2px 2px 1px -1px rgba(255, 255, 255, 0.55),
+        inset 6px -6px 2px -5px rgba(0, 229, 255, 0.16),
+        inset -6px 6px 2px -5px rgba(255, 85, 0, 0.16),
+        inset 0 0 2px rgba(0, 0, 0, 0.7),
+        0 18px 46px rgba(0, 0, 0, 0.52);
+    }
+
+    .btn-editorial,
+    .admin-btn-primary,
+    .imdb-open-cta,
+    .yt-subscribe-cta,
+    .btn-watch-youtube,
+    .btn-view-imdb {
+      box-shadow:
+        inset 1.5px -1.5px 1px -1px rgba(255, 255, 255, 0.75),
+        inset -1.5px 1.5px 1px -1px rgba(255, 255, 255, 0.75),
+        0 10px 26px rgba(0, 0, 0, 0.42);
+    }
+
+    /* stArvel Intelligence — Pure Liquid Glass Trigger, Drawer & Bubbles */
     .public-ai-fab {
+      --lg-tr: 16%;
       position: fixed;
       bottom: 22px;
       right: 22px;
@@ -1957,63 +2058,81 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 12px 22px;
+      padding: 10px 18px 10px 14px;
       border-radius: 999px;
-      border: 1px solid rgba(0, 229, 255, 0.55);
-      background: linear-gradient(135deg, rgba(10, 18, 34, 0.92) 0%, rgba(16, 30, 54, 0.88) 55%, rgba(255, 85, 0, 0.22) 100%);
-      backdrop-filter: blur(22px) saturate(200%);
-      -webkit-backdrop-filter: blur(22px) saturate(200%);
+      border: 1px double rgba(255, 255, 255, 0.24);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(15, 25, 44, 0.76) 55%, rgba(0, 229, 255, 0.16) 100%);
+      backdrop-filter: blur(18px) saturate(190%);
+      -webkit-backdrop-filter: blur(18px) saturate(190%);
       color: #FFFFFF;
       font-family: 'Oswald', sans-serif;
       font-size: 0.88rem;
       font-weight: 700;
-      letter-spacing: 1.6px;
+      letter-spacing: 1.5px;
       text-transform: uppercase;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.62), 0 0 24px rgba(0, 229, 255, 0.26), var(--glass-specular);
+      box-shadow:
+        inset 2px -2px 1px -1px rgba(255, 255, 255, 0.78),
+        inset -2px 2px 1px -1px rgba(255, 255, 255, 0.78),
+        inset 6px -6px 2px -5px rgba(0, 229, 255, 0.24),
+        inset -6px 6px 2px -5px rgba(255, 85, 0, 0.2),
+        0 14px 36px rgba(0, 0, 0, 0.58);
       cursor: pointer;
-      transition: transform 0.3s var(--ease-liquid), box-shadow 0.3s var(--ease-liquid), border-color 0.3s var(--ease-liquid);
+      transition: transform 0.25s var(--ease-liquid), box-shadow 0.25s var(--ease-liquid);
+      will-change: transform;
+      user-select: none;
     }
 
     .public-ai-fab:hover {
-      transform: translateY(-3px) scale(1.02);
-      border-color: #FFFFFF;
-      box-shadow: 0 20px 46px rgba(0, 0, 0, 0.72), 0 0 32px rgba(0, 229, 255, 0.45), var(--glass-specular);
+      transform: translateY(-3px);
+      box-shadow:
+        inset 2px -2px 1px -1px rgba(255, 255, 255, 0.92),
+        inset -2px 2px 1px -1px rgba(255, 255, 255, 0.92),
+        0 18px 42px rgba(0, 229, 255, 0.28);
     }
 
-    @keyframes aiBeaconPulse {
-      0%, 100% { transform: scale(1); box-shadow: 0 0 8px var(--comic-cyan), 0 0 16px rgba(0, 229, 255, 0.5); }
-      50% { transform: scale(1.3); box-shadow: 0 0 14px var(--comic-cyan), 0 0 24px rgba(255, 85, 0, 0.65); }
+    .public-ai-fab:active {
+      transform: scale(0.95);
     }
 
     .public-ai-dot {
       width: 9px;
       height: 9px;
       border-radius: 50%;
-      background: radial-gradient(circle, #FFFFFF 15%, var(--comic-cyan) 75%);
-      animation: aiBeaconPulse 2.2s ease-in-out infinite;
+      background: var(--comic-cyan);
+      box-shadow: 0 0 10px var(--comic-cyan-glow);
     }
 
     .public-ai-drawer {
+      --lg-tr: 14%;
       position: fixed;
       bottom: 78px;
       right: 22px;
-      width: min(430px, calc(100vw - 28px));
-      max-height: 75vh;
+      width: min(440px, calc(100vw - 28px));
+      max-height: 82vh;
       z-index: 4300;
-      border-radius: 26px;
-      background: linear-gradient(155deg, rgba(18, 28, 48, 0.94) 0%, rgba(9, 14, 26, 0.97) 52%, rgba(5, 8, 16, 0.99) 100%);
-      backdrop-filter: blur(28px) saturate(210%);
-      -webkit-backdrop-filter: blur(28px) saturate(210%);
-      border: 1px solid rgba(0, 229, 255, 0.42);
-      box-shadow: 0 30px 85px rgba(0, 0, 0, 0.8), 0 0 36px rgba(0, 229, 255, 0.14), var(--glass-specular);
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at 82% 14%, rgba(0, 229, 255, 0.16), transparent 46%),
+        radial-gradient(circle at 18% 85%, rgba(255, 85, 0, 0.14), transparent 52%),
+        linear-gradient(155deg, rgba(255, 255, 255, 0.12) 0%, rgba(14, 22, 38, 0.78) 52%, rgba(7, 11, 20, 0.88) 100%);
+      backdrop-filter: blur(22px) saturate(190%);
+      -webkit-backdrop-filter: blur(22px) saturate(190%);
+      border: 1px double rgba(255, 255, 255, 0.24);
+      box-shadow:
+        inset 2px -2px 1px -1px rgba(255, 255, 255, 0.75),
+        inset -2px 2px 1px -1px rgba(255, 255, 255, 0.75),
+        inset 6px -6px 2px -5px rgba(0, 229, 255, 0.2),
+        inset -6px 6px 2px -5px rgba(255, 85, 0, 0.18),
+        0 28px 75px rgba(0, 0, 0, 0.78);
       display: flex;
       flex-direction: column;
       overflow: hidden;
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transform: translate3d(0, 18px, 0) scale(0.96);
-      transition: opacity 0.32s var(--ease-liquid), transform 0.32s var(--ease-liquid), visibility 0.32s var(--ease-liquid);
+      transform: translate3d(0, 16px, 0) scale(0.97);
+      transition: opacity 0.28s var(--ease-liquid), transform 0.28s var(--ease-liquid), visibility 0.28s var(--ease-liquid);
+      will-change: transform, opacity;
     }
 
     .public-ai-drawer.open {
@@ -2047,13 +2166,13 @@
     }
 
     .public-ai-header {
-      padding: 15px 18px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 13px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: linear-gradient(90deg, rgba(0, 229, 255, 0.12), rgba(255, 85, 0, 0.08), rgba(10, 16, 28, 0.4));
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(10, 16, 28, 0.38) 100%);
       cursor: grab;
       touch-action: none;
     }
@@ -2076,21 +2195,22 @@
 
     .public-ai-title {
       font-family: 'Bangers', 'Oswald', cursive;
-      font-size: 1.38rem;
-      letter-spacing: 2px;
+      font-size: 1.32rem;
+      letter-spacing: 1.8px;
       color: #FFFFFF;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
     }
 
     .public-ai-sub {
-      font-family: 'Oswald', sans-serif;
+      font-family: 'Montserrat', sans-serif;
       font-size: 0.68rem;
-      letter-spacing: 1.4px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
       color: var(--comic-cyan);
       text-transform: uppercase;
-      opacity: 0.92;
     }
 
     .starvel-intel-font {
@@ -2098,26 +2218,117 @@
       letter-spacing: 2px;
     }
 
-    /* Futuristic Neural Loader & Fluid Liquid-Glass Wave */
-    @keyframes neuralOrbitSpin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
+    /* Liquid Glass Bubbles */
+    .public-ai-messages {
+      padding: 16px 16px 10px 16px;
+      height: 330px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
     }
 
-    @keyframes neuralCorePulse {
-      0%, 100% { transform: scale(0.82); opacity: 0.75; }
-      50% { transform: scale(1.18); opacity: 1; }
+    .lg-user-bubble {
+      align-self: flex-end;
+      max-width: 82%;
+      padding: 11px 16px;
+      border-radius: 20px 20px 6px 20px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.10) 100%);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow:
+        inset 1.5px -1.5px 1px -1px rgba(255, 255, 255, 0.8),
+        inset -1.5px 1.5px 1px -1px rgba(255, 255, 255, 0.8),
+        0 10px 24px rgba(0, 0, 0, 0.32);
+      color: #FFFFFF;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      line-height: 1.5;
+      white-space: pre-wrap;
     }
 
+    .lg-ai-bubble {
+      align-self: flex-start;
+      max-width: 88%;
+      padding: 12px 16px;
+      border-radius: 20px 20px 20px 6px;
+      background: linear-gradient(145deg, rgba(0, 229, 255, 0.22) 0%, rgba(16, 28, 48, 0.72) 100%);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      border: 1px solid rgba(0, 229, 255, 0.42);
+      box-shadow:
+        inset 1.5px -1.5px 1px -1px rgba(255, 255, 255, 0.65),
+        inset -1.5px 1.5px 1px -1px rgba(255, 255, 255, 0.55),
+        0 12px 28px rgba(0, 0, 0, 0.4);
+      color: #FFFFFF;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      line-height: 1.55;
+    }
+
+    .ai-rich-content {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.84rem;
+      line-height: 1.52;
+      color: #FFFFFF;
+    }
+
+    .ai-point-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .ai-step-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 12px;
+      background: rgba(255, 85, 0, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .ai-step-badge {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: #070B14;
+      background: #FFFFFF;
+      padding: 2px 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .ai-bullet-dot {
+      color: var(--comic-cyan);
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    /* Liquid Glass Loader */
     @keyframes liquidWaveFlow {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
     }
 
-    @keyframes liquidGlassShimmer {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
+    @keyframes prismaticPulse {
+      0% { transform: rotate(0deg) scale(0.95); filter: hue-rotate(0deg); }
+      50% { transform: rotate(180deg) scale(1.06); filter: hue-rotate(45deg); }
+      100% { transform: rotate(360deg) scale(0.95); filter: hue-rotate(0deg); }
     }
 
     .liquid-glass-loader {
@@ -2125,28 +2336,22 @@
       overflow: hidden;
       display: inline-flex;
       align-items: center;
-      gap: 12px;
-      padding: 11px 18px;
-      border-radius: 18px;
-      background: linear-gradient(
-        135deg,
-        rgba(0, 229, 255, 0.14) 0%,
-        rgba(255, 255, 255, 0.08) 50%,
-        rgba(255, 85, 0, 0.14) 100%
-      );
-      background-size: 200% 200%;
-      backdrop-filter: blur(22px) saturate(200%);
-      -webkit-backdrop-filter: blur(22px) saturate(200%);
-      border: 1px solid rgba(0, 229, 255, 0.35);
+      gap: 11px;
+      padding: 10px 16px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, rgba(16, 28, 48, 0.72) 100%);
+      backdrop-filter: blur(18px) saturate(190%);
+      -webkit-backdrop-filter: blur(18px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.55);
       box-shadow:
-        0 12px 32px rgba(0, 0, 0, 0.45),
-        inset 0 1px 1.5px rgba(255, 255, 255, 0.45);
-      color: #F2FBFF;
+        inset 1.5px -1.5px 1px -1px rgba(255, 255, 255, 0.8),
+        inset -1.5px 1.5px 1px -1px rgba(255, 255, 255, 0.8),
+        0 10px 26px rgba(0, 0, 0, 0.36);
+      color: #FFFFFF;
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.8rem;
-      font-weight: 600;
+      font-size: 0.79rem;
+      font-weight: 700;
       align-self: flex-start;
-      animation: liquidGlassShimmer 3s ease infinite;
     }
 
     .liquid-glass-wave-bg {
@@ -2155,7 +2360,7 @@
       pointer-events: none;
       overflow: hidden;
       border-radius: inherit;
-      opacity: 0.6;
+      opacity: 0.55;
     }
 
     .liquid-glass-wave-bg svg {
@@ -2164,128 +2369,283 @@
       left: 0;
       width: 200%;
       height: 100%;
-      animation: liquidWaveFlow 2.4s linear infinite;
+      animation: liquidWaveFlow 2.2s linear infinite;
     }
 
     .liquid-glass-wave-bg svg.wave-back {
       opacity: 0.45;
-      animation-duration: 3.5s;
+      animation-duration: 3.4s;
       animation-direction: reverse;
     }
 
-    .neural-spinner {
+    .lg-prism-orb {
       position: relative;
       z-index: 2;
       width: 22px;
       height: 22px;
+      border-radius: 50%;
       flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .neural-spinner::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      border: 2px solid transparent;
-      border-top-color: var(--comic-cyan);
-      border-right-color: var(--comic-orange);
-      animation: neuralOrbitSpin 0.9s linear infinite;
-    }
-
-    .neural-spinner::after {
-      content: '';
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #FFFFFF;
-      box-shadow: 0 0 10px var(--comic-cyan);
-      animation: neuralCorePulse 1.1s ease-in-out infinite;
+      background: conic-gradient(from 45deg, #FF9AE6, #FFE082, #00E5FF, #FF5500, #FF9AE6);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 2px 10px rgba(0, 229, 255, 0.4);
+      animation: prismaticPulse 2.2s linear infinite;
     }
 
     .liquid-glass-loader-text {
       position: relative;
       z-index: 2;
-      letter-spacing: 0.2px;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
     }
 
-    .public-ai-messages {
-      padding: 16px;
-      height: 310px;
-      overflow-y: auto;
+    .ai-generated-image-card {
+      align-self: flex-start;
+      width: fit-content;
+      max-width: min(280px, 84%);
+      padding: 8px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
       display: flex;
       flex-direction: column;
-      gap: 11px;
-      scrollbar-width: thin;
-      scrollbar-color: rgba(0, 229, 255, 0.35) transparent;
+      gap: 8px;
     }
 
-    .public-ai-chips {
-      padding: 0 15px 10px 15px;
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
+    .ai-generated-image-card img {
+      width: 100%;
+      max-height: 220px;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+      cursor: zoom-in;
     }
 
-    .public-ai-chip {
-      padding: 5px 11px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text-muted);
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.72rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.22s ease;
-    }
-
-    .public-ai-chip:hover {
-      border-color: var(--comic-cyan);
-      color: #FFFFFF;
-      background: rgba(0, 229, 255, 0.18);
-      transform: translateY(-1px);
-    }
-
-    .public-ai-form {
-      padding: 12px 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    .ai-generated-image-actions {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 8px;
-      background: rgba(6, 10, 20, 0.78);
     }
 
-    .public-ai-unified-input {
-      flex: 1;
-      padding: 10px 14px !important;
-      font-size: 0.85rem !important;
-      border-radius: 999px !important;
-      background: rgba(255, 255, 255, 0.06) !important;
-      border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    .ai-img-action-btn {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
     }
 
-    .public-ai-unified-input:focus {
-      border-color: var(--comic-cyan) !important;
-      background: rgba(0, 229, 255, 0.07) !important;
+    .ai-img-action-btn:hover {
+      background: rgba(0, 229, 255, 0.35);
     }
 
-    .public-ai-ask-btn {
-      padding: 10px 20px !important;
-      font-size: 0.82rem !important;
-      border-radius: 999px !important;
-      background: linear-gradient(135deg, rgba(0, 229, 255, 0.85), rgba(0, 150, 210, 0.68)) !important;
-      border: 1px solid rgba(255, 255, 255, 0.55) !important;
-      box-shadow: 0 6px 20px rgba(0, 229, 255, 0.28) !important;
-      white-space: nowrap;
+    /* Pure Liquid Glass Composer Card + .start-btn / .btn-icon Glass Rim Mechanics */
+    .lg-composer-dock {
+      padding: 10px 14px 14px 14px;
+      position: relative;
     }
 
-    .public-ai-ask-btn:hover {
-      background: linear-gradient(135deg, rgba(255, 85, 0, 0.9), rgba(255, 130, 50, 0.75)) !important;
-      box-shadow: 0 8px 24px rgba(255, 85, 0, 0.36) !important;
+    .lg-composer-card {
+      --lg-tr: 15%;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.16) 0%, rgba(16, 26, 44, 0.72) 100%);
+      backdrop-filter: blur(22px) saturate(190%);
+      -webkit-backdrop-filter: blur(22px) saturate(190%);
+      border: 1px double rgba(255, 255, 255, 0.24);
+      border-radius: 22px;
+      padding: 12px 14px 10px 14px;
+      box-shadow:
+        inset 2px -2px 1px -1px rgba(255, 255, 255, 0.85),
+        inset -2px 2px 1px -1px rgba(255, 255, 255, 0.85),
+        inset 6px -6px 2px -5px rgba(255, 255, 255, 0.42),
+        inset -6px 6px 2px -5px rgba(255, 255, 255, 0.42),
+        inset 0 0 2px rgba(0, 0, 0, 0.65),
+        0 14px 36px rgba(0, 0, 0, 0.42);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+    }
+
+    .lg-composer-input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: #FFFFFF;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 500;
+      line-height: 1.45;
+      outline: none;
+    }
+
+    .lg-composer-input::placeholder {
+      color: rgba(226, 238, 255, 0.62);
+    }
+
+    .lg-composer-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .lg-toolbar-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+    }
+
+    .lg-plus-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px double rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow:
+        inset 1.5px -1.5px 1px -1px rgba(255, 255, 255, 0.8),
+        inset -1.5px 1.5px 1px -1px rgba(255, 255, 255, 0.8),
+        0 4px 12px rgba(0, 0, 0, 0.28);
+      transition: transform 0.25s var(--ease-liquid), background 0.2s ease;
+    }
+
+    .lg-plus-btn.active {
+      transform: rotate(45deg);
+      background: rgba(0, 229, 255, 0.28);
+    }
+
+    .lg-search-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px double rgba(255, 255, 255, 0.3);
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.36) 0%, rgba(22, 119, 242, 0.55) 100%);
+      color: #FFFFFF;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      box-shadow:
+        inset 1.5px -1.5px 1px -1px rgba(255, 255, 255, 0.78),
+        inset -1.5px 1.5px 1px -1px rgba(255, 255, 255, 0.78),
+        0 6px 16px rgba(0, 0, 0, 0.28);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .lg-search-pill:hover {
+      transform: translateY(-2px);
+    }
+
+    .lg-search-pill:active {
+      transform: scale(0.94);
+    }
+
+    .lg-ask-circle-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px double rgba(255, 255, 255, 0.3);
+      background: #1E2634;
+      color: #FFFFFF;
+      font-size: 1rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow:
+        inset 1.5px -1.5px 1px -1px rgba(255, 255, 255, 0.8),
+        inset -1.5px 1.5px 1px -1px rgba(255, 255, 255, 0.8),
+        0 6px 16px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s ease, background 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .lg-ask-circle-btn:hover {
+      background: rgba(0, 229, 255, 0.35);
+      transform: translateY(-2px) scale(1.06);
+    }
+
+    .lg-ask-circle-btn:active {
+      transform: scale(0.94);
+    }
+
+    .lg-ask-circle-btn:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .lg-radial-menu {
+      position: absolute;
+      bottom: 46px;
+      left: 0;
+      display: flex;
+      gap: 8px;
+      padding: 8px;
+      border-radius: 22px;
+      background: rgba(14, 22, 38, 0.76);
+      backdrop-filter: blur(22px) saturate(200%);
+      -webkit-backdrop-filter: blur(22px) saturate(200%);
+      border: 1px double rgba(255, 255, 255, 0.35);
+      box-shadow:
+        inset 1.5px -1.5px 1px -1px rgba(255, 255, 255, 0.75),
+        inset -1.5px 1.5px 1px -1px rgba(255, 255, 255, 0.75),
+        0 18px 40px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      visibility: hidden;
+      transform: translate3d(0, 10px, 0) scale(0.92);
+      transition: opacity 0.25s var(--ease-liquid), transform 0.25s var(--ease-liquid), visibility 0.25s;
+      z-index: 20;
+      flex-wrap: wrap;
+      width: max-content;
+      max-width: 340px;
+    }
+
+    .lg-radial-menu.open {
+      opacity: 1;
+      visibility: visible;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .lg-prism-slice {
+      padding: 8px 12px;
+      border-radius: 15px 15px 15px 6px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: linear-gradient(135deg, rgba(255, 210, 245, 0.24) 0%, rgba(255, 242, 195, 0.20) 48%, rgba(0, 229, 255, 0.28) 100%);
+      color: #FFFFFF;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.73rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      box-shadow:
+        inset 1px -1px 1px rgba(255, 255, 255, 0.65),
+        0 6px 16px rgba(0, 0, 0, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .lg-prism-slice:hover {
+      transform: translateY(-2px);
+    }
+
+    .lg-prism-slice:active {
+      transform: scale(0.94);
     }
 
     @media (max-width: 600px) {
@@ -2500,7 +2860,7 @@
     </div>
   </div>
 
-  <header class="navbar" id="navbar">
+  <header class="navbar lg-glass-lens" id="navbar">
     <div class="logo-container">
       <a id="nav-insta-logo-link" href="https://www.instagram.com/_starvelstudios_?" target="_blank" rel="noopener noreferrer">
         <img src="./starvel.png" alt="STARVEL STUDIOS" class="logo-img" decoding="async">
@@ -2869,11 +3229,11 @@
     <span class="starvel-intel-font">✦ Ask stArvel Intelligence</span>
   </button>
 
-  <aside class="public-ai-drawer" id="public-ai-drawer" aria-label="Starvel Intelligence Film Guide">
+  <aside class="public-ai-drawer" id="public-ai-drawer" aria-label="stArvel Intelligence Liquid Glass Assistant">
     <div class="public-ai-header">
       <div>
         <div class="public-ai-title"><span class="starvel-intel-font">✦ stArvel Intelligence</span></div>
-        <div class="public-ai-sub">Ask about TETHER, Cast, Directors &amp; Studio</div>
+        <div class="public-ai-sub">Liquid Glass Studio AI</div>
       </div>
       <div class="public-ai-header-actions">
         <button type="button" class="admin-close-btn" id="btn-ai-fullscreen" onclick="togglePublicAiFullscreen()" aria-label="Toggle Fullscreen" title="Toggle Fullscreen" style="width: 30px; height: 30px; font-size: 0.85rem;">⛶</button>
@@ -2882,22 +3242,33 @@
     </div>
 
     <div class="public-ai-messages" id="public-ai-messages">
-      <div style="align-self: flex-start; max-width: 88%; padding: 10px 14px; border-radius: 16px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); color: #E2E8F0; font-size: 0.85rem;">
-        Welcome to <strong>Starvel Studios</strong>! Ask me anything about <em>TETHER: Chapter 1 — The Residual Locus</em>, our actors, directors, writers, VFX, or official links.
+      <div class="lg-ai-bubble">
+        <div class="ai-rich-content">
+          <div class="ai-point-row"><span class="ai-bullet-dot">▸</span><span>Hey! Welcome to <strong>stArvel Intelligence</strong>.</span></div>
+          <div class="ai-point-row"><span class="ai-bullet-dot">▸</span><span>What can I help with today? Ask about Starvel rules, team lore, <em>TETHER</em>, or say "generate poster".</span></div>
+        </div>
       </div>
     </div>
 
-    <div class="public-ai-chips">
-      <button type="button" class="public-ai-chip" onclick="askPublicAiPreset('Starvel rules')">Starvel Rules</button>
-      <button type="button" class="public-ai-chip" onclick="askPublicAiPreset('Starvel team &amp; friends')">Team &amp; Friends</button>
-      <button type="button" class="public-ai-chip" onclick="askPublicAiPreset('TETHER')">TETHER</button>
-      <button type="button" class="public-ai-chip" onclick="askPublicAiPreset('Create a TETHER sci-fi poster')">Generate Poster</button>
-    </div>
+    <div class="lg-composer-dock">
+      <div class="lg-radial-menu" id="lg-radial-menu" aria-label="Quick Studio Actions">
+        <button type="button" class="lg-prism-slice" onclick="pickLgRadialAction('Starvel rules')">📎 Starvel Rules</button>
+        <button type="button" class="lg-prism-slice" onclick="pickLgRadialAction('Starvel team &amp; friends')">🧊 Team &amp; Friends</button>
+        <button type="button" class="lg-prism-slice" onclick="pickLgRadialAction('Create a TETHER sci-fi poster')">🎨 Generate Poster</button>
+        <button type="button" class="lg-prism-slice" onclick="pickLgRadialAction('TETHER')">🎬 TETHER</button>
+      </div>
 
-    <form class="public-ai-form" onsubmit="handlePublicAiSubmit(event)">
-      <input type="text" id="public-ai-input" class="admin-input public-ai-unified-input" placeholder="Ask anything or say 'generate poster / create image'..." required>
-      <button type="submit" class="admin-btn-primary public-ai-ask-btn" id="btn-public-ai-send">Ask</button>
-    </form>
+      <form class="lg-composer-card" onsubmit="handlePublicAiSubmit(event)">
+        <input type="text" id="public-ai-input" class="lg-composer-input" placeholder="Ask anything or say 'create image / poster'..." required>
+        <div class="lg-composer-toolbar">
+          <div class="lg-toolbar-left">
+            <button type="button" class="lg-plus-btn" id="lg-plus-btn" onclick="toggleLgRadialMenu()" aria-label="Studio Quick Menu" title="Studio Quick Actions">+</button>
+            <button type="button" class="lg-search-pill" onclick="handlePublicAiSubmit(event)">🌐 Search</button>
+          </div>
+          <button type="submit" class="lg-ask-circle-btn" id="btn-public-ai-send" aria-label="Ask" title="Ask">↑</button>
+        </div>
+      </form>
+    </div>
   </aside>
 
   <!-- Admin Modal & Live Editor -->
@@ -3303,6 +3674,19 @@
         scrollTicking = true;
         requestAnimationFrame(() => {
           updateScrollEffects();
+
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener('click', (e) => {
+        const targetId = anchor.getAttribute('href');
+        if (!targetId || targetId === '#') return;
+        const targetEl = document.querySelector(targetId);
+        if (targetEl) {
+          e.preventDefault();
+          targetEl.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+        }
+      });
+    });
+
           scrollTicking = false;
         });
       }
@@ -4235,9 +4619,13 @@
       const cleanText = String(text ?? '');
       const bubble = document.createElement('div');
       bubble.style.cssText = role === 'user'
-        ? 'align-self: flex-end; max-width: 82%; padding: 10px 14px; border-radius: 16px; background: rgba(0, 229, 255, 0.2); border: 1px solid rgba(0, 229, 255, 0.45); color: #fff; font-size: 0.86rem; line-height: 1.55; white-space: pre-wrap;'
-        : 'align-self: flex-start; max-width: 86%; padding: 10px 14px; border-radius: 16px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); color: #E2E8F0; font-size: 0.86rem; line-height: 1.6; white-space: pre-wrap;';
-      bubble.textContent = cleanText;
+        ? 'align-self: flex-end; max-width: 82%; padding: 10px 14px; border-radius: 16px; background: linear-gradient(135deg, rgba(0, 229, 255, 0.24), rgba(10, 16, 26, 0.94)); border: 1px solid rgba(0, 229, 255, 0.48); color: #fff; font-size: 0.86rem; line-height: 1.55; white-space: pre-wrap;'
+        : 'align-self: flex-start; max-width: 86%; padding: 10px 14px; border-radius: 16px; background: #080B11; border: 1px solid rgba(0, 229, 255, 0.22); color: #F4F4F5; font-size: 0.86rem; line-height: 1.6; white-space: pre-wrap;';
+      if (role === 'model') {
+        renderAiRichContent(bubble, formatPlainParagraph(cleanText));
+      } else {
+        bubble.textContent = cleanText;
+      }
       box.appendChild(bubble);
       box.scrollTop = box.scrollHeight;
     }
@@ -4690,6 +5078,17 @@
     };
 
     // Public Starvel Intelligence Q&A Chatbot (Read-Only Visitor Mode)
+    window.switchLgAiView = function(viewName) {
+      const valid = ['chat', 'hub', 'splash'].includes(viewName) ? viewName : 'chat';
+      ['chat', 'hub', 'splash'].forEach((v) => {
+        document.getElementById(`lg-tab-${v}`)?.classList.toggle('active', v === valid);
+        document.getElementById(`lg-panel-${v}`)?.classList.toggle('active', v === valid);
+      });
+      if (valid === 'chat') {
+        setTimeout(() => document.getElementById('public-ai-input')?.focus(), 80);
+      }
+    };
+
     let publicAiConversation = [];
 
     window.togglePublicAiDrawer = function(forceState) {
@@ -4702,6 +5101,20 @@
       }
     };
 
+    window.toggleLgRadialMenu = function(forceState) {
+      const menu = document.getElementById('lg-radial-menu');
+      const btn = document.getElementById('lg-plus-btn');
+      if (!menu) return;
+      const shouldOpen = typeof forceState === 'boolean' ? forceState : !menu.classList.contains('open');
+      menu.classList.toggle('open', shouldOpen);
+      if (btn) btn.classList.toggle('active', shouldOpen);
+    };
+
+    window.pickLgRadialAction = function(promptText) {
+      window.toggleLgRadialMenu(false);
+      window.askPublicAiPreset(promptText);
+    };
+
     window.askPublicAiPreset = function(question) {
       const input = document.getElementById('public-ai-input');
       if (!input) return;
@@ -4710,24 +5123,74 @@
     };
 
     function formatPlainParagraph(rawText) {
-      let clean = String(rawText || '')
-        .replace(/\*+/g, '')
-        .replace(/^\s*#{1,6}\s+/gm, '')
-        .replace(/^\s*[-•]\s+/gm, '')
-        .replace(/^\s*\d+[.)]\s+/gm, '')
-        .replace(/`+/g, '');
-      const paragraphs = clean
-        .split(/\n\s*\n/)
-        .map(block =>
-          block
-            .split('\n')
-            .map(line => line.trim().replace(/[,:;]+$/, ''))
-            .filter(Boolean)
-            .map(line => (/[.!?]$/.test(line) ? line : `${line}.`))
-            .join(' ')
-        )
-        .filter(Boolean);
-      return paragraphs.join('\n\n');
+      const clean = String(rawText || '')
+        .replace(/\*\*/g, '')
+        .replace(/`+/g, '')
+        .replace(/^\s*#{1,6}\s*/gm, '')
+        .trim();
+
+      if (!clean) return '';
+
+      // Split into lines; if single-block prose, break into concise sentences so it renders cleanly point-wise
+      let lines = clean.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      if (lines.length === 1 && clean.length > 140) {
+        const sentences = clean.match(/[^.!?]+[.!?]+(?:\s|$)/g) || [clean];
+        if (sentences.length > 1) {
+          lines = sentences.map((s, idx) => `• ${s.trim()}`);
+        }
+      }
+
+      return lines.map((line) => {
+        const stepMatch = line.match(/^(?:step\s*(\d+)|(\d+)[.)])\s*[:.-]?\s*(.+)$/i);
+        if (stepMatch) {
+          const stepNum = stepMatch[1] || stepMatch[2];
+          return `Step ${stepNum}: ${stepMatch[3].trim()}`;
+        }
+        const bulletMatch = line.match(/^(?:[-•*]+)\s*(.+)$/);
+        if (bulletMatch) {
+          return `• ${bulletMatch[1].trim()}`;
+        }
+        return `• ${line}`;
+      }).join('\n');
+    }
+
+    function renderAiRichContent(container, formattedText) {
+      const wrap = document.createElement('div');
+      wrap.className = 'ai-rich-content';
+      const lines = String(formattedText || '').split('\n').map(l => l.trim()).filter(Boolean);
+
+      lines.forEach((line) => {
+        const stepMatch = line.match(/^Step\s*(\d+)\s*[:.-]?\s*(.+)$/i);
+        if (stepMatch) {
+          const row = document.createElement('div');
+          row.className = 'ai-step-row';
+          const badge = document.createElement('span');
+          badge.className = 'ai-step-badge';
+          badge.textContent = `STEP ${stepMatch[1]}`;
+          const body = document.createElement('span');
+          body.textContent = stepMatch[2];
+          body.style.flex = '1';
+          row.appendChild(badge);
+          row.appendChild(body);
+          wrap.appendChild(row);
+          return;
+        }
+
+        const cleanPoint = line.replace(/^[•*-]+\s*/, '');
+        const pointRow = document.createElement('div');
+        pointRow.className = 'ai-point-row';
+        const dot = document.createElement('span');
+        dot.className = 'ai-bullet-dot';
+        dot.textContent = '▸';
+        const body = document.createElement('span');
+        body.textContent = cleanPoint;
+        body.style.flex = '1';
+        pointRow.appendChild(dot);
+        pointRow.appendChild(body);
+        wrap.appendChild(pointRow);
+      });
+
+      container.appendChild(wrap);
     }
 
     function createLiquidGlassLoader(label = 'Thinking with stArvel Intelligence...') {
@@ -4737,13 +5200,13 @@
       wrap.innerHTML = `
         <div class="liquid-glass-wave-bg" aria-hidden="true">
           <svg class="wave-back" viewBox="0 0 240 48" preserveAspectRatio="none">
-            <path d="M0,26 C30,14 60,38 90,26 C120,14 150,38 180,26 C210,14 240,38 240,26 L240,48 L0,48 Z" fill="rgba(255, 255, 255, 0.14)"></path>
+            <path d="M0,26 C30,12 60,40 90,26 C120,12 150,40 180,26 C210,12 240,40 240,26 L240,48 L0,48 Z" fill="rgba(29, 140, 248, 0.22)"></path>
           </svg>
           <svg viewBox="0 0 240 48" preserveAspectRatio="none">
-            <path d="M0,28 C30,38 60,16 90,28 C120,38 150,16 180,28 C210,38 240,16 240,28 L240,48 L0,48 Z" fill="rgba(0, 229, 255, 0.22)"></path>
+            <path d="M0,28 C30,40 60,14 90,28 C120,40 150,14 180,28 C210,40 240,14 240,28 L240,48 L0,48 Z" fill="rgba(103, 184, 247, 0.28)"></path>
           </svg>
         </div>
-        <div class="neural-spinner" aria-hidden="true"></div>
+        <div class="lg-prism-orb" aria-hidden="true"></div>
         <span class="liquid-glass-loader-text">${escapeHtml(label)}</span>
       `;
       return wrap;
@@ -4826,10 +5289,12 @@
       if (!box) return;
       const bubble = document.createElement('div');
       const displayText = role === 'model' ? formatPlainParagraph(text) : text;
-      bubble.style.cssText = role === 'user'
-        ? 'align-self: flex-end; max-width: 82%; padding: 9px 13px; border-radius: 16px; background: rgba(0, 229, 255, 0.22); border: 1px solid rgba(0, 229, 255, 0.45); color: #FFFFFF; font-size: 0.85rem; line-height: 1.55; white-space: pre-wrap;'
-        : 'align-self: flex-start; max-width: 90%; padding: 10px 14px; border-radius: 16px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); color: #E2E8F0; font-size: 0.85rem; line-height: 1.6; white-space: pre-wrap;';
-      bubble.textContent = displayText;
+      bubble.className = role === 'user' ? 'lg-user-bubble' : 'lg-ai-bubble';
+      if (role === 'model') {
+        renderAiRichContent(bubble, displayText);
+      } else {
+        bubble.textContent = displayText;
+      }
 
       if (role === 'model') {
         const imdbMatches = [...new Set((displayText.match(/https?:\/\/(?:www\.)?imdb\.com\/[^\s)]+/gi) || []))];
@@ -4902,7 +5367,7 @@
         } finally {
           if (btn) {
             btn.disabled = false;
-            btn.textContent = 'Ask';
+            btn.textContent = '↑';
           }
         }
         return;
@@ -4910,7 +5375,7 @@
 
       const isSingleWord = /^[A-Za-z0-9#_-]+$/.test(question);
       const effectivePrompt = isSingleWord
-        ? `Single-word input: "${question}". Give a very short, sharp, natural answer (1 short paragraph max). Only mention Starvel Studios, Starvel rules, or TETHER if "${question}" relates to Starvel Studios, TETHER, #OKA, or our team; otherwise answer directly about "${question}" and include a relevant IMDb link only if it involves a film, actor, or director.`
+        ? `Single-word input: "${question}". Give a clear, concise answer using point-wise bullets (•) or Step 1 / Step 2 like ChatGPT. Only mention Starvel Studios, Starvel rules, or TETHER if "${question}" relates to Starvel Studios, TETHER, #OKA, or our team; otherwise answer directly about "${question}" and include a relevant IMDb link only if it involves a film, actor, or director.`
         : question;
 
       input.value = '';
@@ -4952,7 +5417,7 @@
         }
 
         const publicKnowledge = {
-          responseStyle: 'Prefer short, crisp answers (1-2 short natural paragraphs) with zero asterisks, bullet points, or lists.',
+          responseStyle: 'Always reply in clear point-wise bullets (• ...) and numbered step-by-step items (Step 1: ..., Step 2: ...) like ChatGPT, concise and well-structured.',
           studio: 'Starvel Studios (India)',
           starvelRules: [
             'Rule 1: There will be no love story in Starvel Films.',
@@ -5038,7 +5503,7 @@
         appendPublicAiBubble('model', formatPlainParagraph(`Sorry, stArvel Intelligence could not respond right now (${err.message}).`));
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Ask';
+        btn.textContent = '↑';
       }
     };
 
@@ -5060,21 +5525,39 @@
       const fileName = `${safeSlug}.jpg`;
 
       const imgWrap = document.createElement('div');
-      imgWrap.style.cssText = 'align-self: flex-start; max-width: 88%; padding: 8px; border-radius: 14px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); display: flex; flex-direction: column; gap: 8px;';
+      imgWrap.className = 'ai-generated-image-card';
 
       const img = document.createElement('img');
       img.src = imageDataUrl;
       img.alt = promptText;
-      img.style.borderRadius = '10px';
+      img.title = 'Click to toggle full preview';
+      let expanded = false;
+      img.addEventListener('click', () => {
+        expanded = !expanded;
+        imgWrap.style.maxWidth = expanded ? 'min(480px, 94%)' : 'min(290px, 84%)';
+        img.style.maxHeight = expanded ? '420px' : '230px';
+        img.style.cursor = expanded ? 'zoom-out' : 'zoom-in';
+      });
       imgWrap.appendChild(img);
+
+      const actionRow = document.createElement('div');
+      actionRow.className = 'ai-generated-image-actions';
 
       const dlBtn = document.createElement('button');
       dlBtn.type = 'button';
-      dlBtn.textContent = '⬇ Download Image';
-      dlBtn.className = 'btn-comment-reply';
-      dlBtn.style.cssText = 'align-self: flex-start; padding: 6px 12px; font-size: 0.76rem;';
+      dlBtn.textContent = '⬇ Download';
+      dlBtn.className = 'ai-img-action-btn';
       dlBtn.addEventListener('click', () => triggerImageDownload(imageDataUrl, fileName));
-      imgWrap.appendChild(dlBtn);
+
+      const zoomBtn = document.createElement('button');
+      zoomBtn.type = 'button';
+      zoomBtn.textContent = '⤢ Zoom';
+      zoomBtn.className = 'ai-img-action-btn';
+      zoomBtn.addEventListener('click', () => img.click());
+
+      actionRow.appendChild(dlBtn);
+      actionRow.appendChild(zoomBtn);
+      imgWrap.appendChild(actionRow);
 
       box?.appendChild(imgWrap);
       if (box) box.scrollTop = box.scrollHeight;
